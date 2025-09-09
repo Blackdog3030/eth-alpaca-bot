@@ -1,0 +1,35 @@
+services:
+  - type: worker
+    name: eth-alpaca-bot
+    env: docker
+    plan: starter
+    autoDeploy: true
+    region: oregon
+    envVars:
+      # Strategy
+      - key: SYMBOL
+        value: ETH/USD
+      - key: TP_PCT
+        value: "0.04"
+      - key: SL_PCT
+        value: "0.03"
+      - key: SLIPPAGE_BPS
+        value: "15"
+      - key: POLL_SECONDS
+        value: "10"
+      - key: USE_FRACTION_OF_CASH
+        value: "1.0"
+      - key: MIN_USD_ORDER
+        value: "10"
+      - key: ETH_QTY_STEP
+        value: "0.001"
+      - key: ETH_PRICE_STEP
+        value: "0.1"
+
+      # Alpaca
+      - key: ALPACA_MODE
+        value: paper          # change to 'live' later
+      - key: ALPACA_API_KEY
+        sync: false           # set values in Render dashboard
+      - key: ALPACA_API_SECRET
+        sync: false
